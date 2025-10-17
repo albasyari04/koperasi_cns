@@ -77,6 +77,7 @@ class Anggota extends Model
 
     public function getUmurAttribute()
     {
-        return $this->tanggal_lahir->age;
+        return $this->tanggal_lahir()->age;
     }
+
 }
