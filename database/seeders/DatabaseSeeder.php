@@ -12,11 +12,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        $this->call([
+            PermissionSeeder::class,
+            RoleSeeder::class,
+            UserSeeder::class,
+            KategoriTransaksiSeeder::class,
+        ]);
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // Create additional sample data using factories
+        \App\Models\User::factory(10)->create();
+        \App\Models\Anggota::factory(20)->create();
+        \App\Models\Simpanan::factory(50)->create();
+        \App\Models\Pinjaman::factory(15)->create();
+        \App\Models\Transaksi::factory(30)->create();
     }
 }
